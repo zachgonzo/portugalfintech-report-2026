@@ -1,0 +1,14 @@
+{
+  "centerLabel": "PORTUGAL\nFINTECH",
+  "categories": [
+    { "name": "LENDING & CREDIT", "color": "#f3ede2", "companies": ["Company A", "Company B", "Company C"] },
+    { "name": "PAYMENTS", "color": "#eee7f4", "companies": ["Company D", "Company E", "Company F"] },
+    { "name": "WEALTH & INVESTMENT", "color": "#e6f0ee", "companies": ["Company G", "Company H"] },
+    { "name": "INSURTECH", "color": "#f6ece9", "companies": ["Company I", "Company J", "Company K"] },
+    { "name": "REGTECH & COMPLIANCE", "color": "#eef0f7", "companies": ["Company L", "Company M"] },
+    { "name": "BANKING INFRASTRUCTURE", "color": "#f3ede2", "companies": ["Company N", "Company O", "Company P"] },
+    { "name": "CRYPTO & WEB3", "color": "#eee7f4", "companies": ["Company Q", "Company R"] },
+    { "name": "DATA & ANALYTICS", "color": "#e6f0ee", "companies": ["Company S", "Company T", "Company U"] }
+  ],
+  "_comment": "This file is meant to be regenerated from an Airtable export (see README.md, section 5 of the research doc). Keep the same shape: categories[].name + categories[].companies[]."
+}
