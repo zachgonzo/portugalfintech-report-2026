@@ -39,3 +39,68 @@ document.querySelectorAll('.video-play').forEach(btn => {
     }
   });
 });
+
+// ============================================================
+// Microsoft Clarity custom event tracking
+// Docs: https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-api
+// Requires the Clarity snippet in <head> (see index.html) — safe to call
+// even before clarity.ms finishes loading, since the snippet queues calls.
+// ============================================================
+function slugify(text) {
+  return (text || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+}
+function trackClarity(eventName) {
+  if (typeof window.clarity === 'function') {
+    window.clarity('event', eventName);
+  }
+}
+
+// CTA clicks (Download Report, Know More, Get to Know the Fintechs) —
+// tagged with which chapter/section they live in, so recordings/heatmaps
+// can be filtered by exactly which button someone clicked.
+document.querySelectorAll('.pill-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const chapter = btn.closest('.chapter');
+    const context = chapter ? chapter.id
+      : btn.closest('.hero') ? 'hero'
+      : btn.closest('.site-footer') ? 'footer'
+      : 'page';
+    trackClarity(`cta_click__${context}__${slugify(btn.textContent)}`);
+  });
+});
+
+// Video plays, tagged by chapter (or "intro" for the top video).
+document.querySelectorAll('.video-play').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const chapter = btn.closest('.chapter');
+    trackClarity(`video_play__${chapter ? chapter.id : 'intro'}`);
+  });
+});
+
+// Fires once per chapter the first time it scrolls into view — the
+// cheapest possible read on how far people actually get into the report.
+const chapterViewObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      trackClarity(`chapter_view__${entry.target.id}`);
+      chapterViewObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll('.chapter').forEach(ch => chapterViewObserver.observe(ch));
+
+// Ecosystem wheel viewed (chapter 02) — separate from the chapter_view
+// event so it's easy to see specifically whether people scroll past the
+// wheel or actually pause on it in session recordings.
+const wheelWrap = document.querySelector('.wheel-wrap');
+if (wheelWrap) {
+  const wheelObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        trackClarity('ecosystem_wheel_viewed');
+        wheelObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  wheelObserver.observe(wheelWrap);
+}
