@@ -1,3 +1,66 @@
+// ============================================================
+// HubSpot download form modal
+// Embeds "Portugal Fintech Report 2026 - Download Link" (HubSpot form,
+// portal 7354893) inside a popup, triggered by any [data-hubspot-download]
+// button (hero + footer "DOWNLOAD REPORT"). The HubSpot embed script is
+// lazy-loaded on first click rather than on page load, so it doesn't cost
+// anything for visitors who never open the form.
+// ============================================================
+const HUBSPOT_PORTAL_ID = '7354893';
+const HUBSPOT_DOWNLOAD_FORM_ID = 'e69ee076-1666-4422-a187-ac40766ebde8'; // "Portugal Fintech Report 2026 - Download Link"
+
+const downloadModal = document.getElementById('downloadModal');
+let hubspotFormRendered = false;
+
+function loadHubspotEmbed(callback) {
+  if (window.hbspt) { callback(); return; }
+  const script = document.createElement('script');
+  script.src = '//js.hsforms.net/forms/embed/v2.js';
+  script.onload = callback;
+  document.head.appendChild(script);
+}
+
+function openDownloadModal() {
+  if (!downloadModal) return;
+  downloadModal.classList.add('is-open');
+  downloadModal.setAttribute('aria-hidden', 'false');
+  trackClarity('hubspot_download_modal_open');
+  if (!hubspotFormRendered) {
+    loadHubspotEmbed(() => {
+      window.hbspt.forms.create({
+        portalId: HUBSPOT_PORTAL_ID,
+        formId: HUBSPOT_DOWNLOAD_FORM_ID,
+        target: '#hubspotFormTarget',
+      });
+      hubspotFormRendered = true;
+    });
+  }
+}
+
+function closeDownloadModal() {
+  if (!downloadModal) return;
+  downloadModal.classList.remove('is-open');
+  downloadModal.setAttribute('aria-hidden', 'true');
+}
+
+document.querySelectorAll('[data-hubspot-download]').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    openDownloadModal();
+  });
+});
+
+const downloadModalClose = document.getElementById('downloadModalClose');
+if (downloadModalClose) downloadModalClose.addEventListener('click', closeDownloadModal);
+if (downloadModal) {
+  downloadModal.addEventListener('click', (e) => {
+    if (e.target === downloadModal) closeDownloadModal();
+  });
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeDownloadModal();
+});
+
 // ---------- scroll progress capsule ----------
 const progressFill = document.getElementById('scrollProgressFill');
 function updateScrollProgress() {
