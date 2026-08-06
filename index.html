@@ -44,7 +44,7 @@
       <span class="sponsor-placeholder">SPONSOR 3</span>
     </div>
 
-    <a href="#" class="pill-btn pill-btn--light" id="downloadBtnTop">
+    <a href="#" class="pill-btn pill-btn--light" id="downloadBtnTop" data-hubspot-download>
       DOWNLOAD REPORT
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v14m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
     </a>
@@ -208,7 +208,7 @@
 
 <!-- ============ FOOTER ============ -->
 <footer class="site-footer">
-  <a href="#" class="pill-btn pill-btn--light">
+  <a href="#" class="pill-btn pill-btn--light" data-hubspot-download>
     DOWNLOAD REPORT
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v14m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
   </a>
@@ -219,6 +219,16 @@
     <a href="https://www.linkedin.com/company/portugal-fintech/" target="_blank" rel="noopener">LINKEDIN</a>
   </p>
 </footer>
+
+<!-- ============ HUBSPOT DOWNLOAD FORM MODAL ============ -->
+<!-- Embeds "Portugal Fintech Report 2026 - Download Link" (HubSpot form). -->
+<div class="modal-overlay" id="downloadModal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-label="Download the report">
+    <button class="modal-close" id="downloadModalClose" aria-label="Close">&times;</button>
+    <h3 class="modal-title">Download the Report</h3>
+    <div id="hubspotFormTarget"></div>
+  </div>
+</div>
 
 <script src="js/wheel.js"></script>
 <script src="js/main.js"></script>
